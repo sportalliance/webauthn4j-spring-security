@@ -16,12 +16,12 @@
 
 package com.webauthn4j.springframework.security.endpoint;
 
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.dataformat.cbor.databind.CBORMapper;
 import com.webauthn4j.converter.util.ObjectConverter;
 import com.webauthn4j.data.PublicKeyCredentialDescriptor;
 import com.webauthn4j.data.PublicKeyCredentialUserEntity;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
-import tools.jackson.dataformat.cbor.CBORMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -37,8 +37,8 @@ public class PublicKeyCredentialUserEntityMixinTest {
         ObjectConverter objectConverter = new ObjectConverter(jsonMapper, cborMapper);
 
         PublicKeyCredentialUserEntity publicKeyCredentialUserEntity = new PublicKeyCredentialUserEntity(new byte[32], "name", "displayName");
-        String json = objectConverter.getJsonMapper().writeValueAsString(publicKeyCredentialUserEntity);
+        String json = objectConverter.getJsonConverter().writeValueAsString(publicKeyCredentialUserEntity);
         assertThat(json).isEqualTo("{\"id\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"name\":\"name\",\"displayName\":\"displayName\"}");
-        assertThat(objectConverter.getJsonMapper().readValue(json, PublicKeyCredentialUserEntity.class)).isEqualTo(publicKeyCredentialUserEntity);
+        assertThat(objectConverter.getJsonConverter().readValue(json, PublicKeyCredentialUserEntity.class)).isEqualTo(publicKeyCredentialUserEntity);
     }
 }

@@ -86,7 +86,7 @@ public abstract class AbstractOptionsEndpointFilter extends GenericFilterBean {
     }
 
     void writeResponse(HttpServletResponse httpServletResponse, Serializable options) throws IOException {
-        String responseText = objectConverter.getJsonMapper().writeValueAsString(options);
+        String responseText = objectConverter.getJsonConverter().writeValueAsString(options);
         httpServletResponse.setContentType("application/json");
         httpServletResponse.getWriter().print(responseText);
     }
@@ -101,7 +101,7 @@ public abstract class AbstractOptionsEndpointFilter extends GenericFilterBean {
             errorResponse = new ErrorResponse("The server encountered an internal error");
             statusCode = HttpServletResponse.SC_INTERNAL_SERVER_ERROR;
         }
-        String errorResponseText = objectConverter.getJsonMapper().writeValueAsString(errorResponse);
+        String errorResponseText = objectConverter.getJsonConverter().writeValueAsString(errorResponse);
         httpServletResponse.setContentType("application/json");
         httpServletResponse.getWriter().print(errorResponseText);
         httpServletResponse.setStatus(statusCode);
